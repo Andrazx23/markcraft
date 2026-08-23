@@ -1,0 +1,16 @@
+{
+  "name": "MarkCraft",
+  "short_name": "MarkCraft",
+  "description": "A free, open-source Markdown editor with live preview and multi-format export.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
