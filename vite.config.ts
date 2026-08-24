@@ -10,12 +10,14 @@ export default defineConfig({
     chunkSizeWarningLimit: 2000,
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
-          'vendor-editor': ['@codemirror/view', '@codemirror/state', '@codemirror/commands', '@codemirror/lang-markdown', '@codemirror/language', '@codemirror/language-data', '@codemirror/search', '@uiw/react-codemirror', '@uiw/codemirror-theme-vscode'],
-          'vendor-markdown': ['react-markdown', 'remark-gfm', 'remark-math', 'rehype-katex', 'rehype-highlight', 'rehype-raw', 'rehype-slug'],
-          'vendor-mermaid': ['mermaid'],
-          'vendor-utils': ['zustand', 'file-saver', 'html2canvas', 'jspdf', 'docx', 'html-to-docx'],
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('mermaid')) return 'vendor-mermaid'
+            if (id.includes('@codemirror') || id.includes('@uiw/react-codemirror')) return 'vendor-editor'
+            if (id.includes('react-markdown') || id.includes('remark-') || id.includes('rehype-')) return 'vendor-markdown'
+            if (id.includes('react-dom')) return 'vendor-react'
+            return 'vendor-misc'
+          }
         },
       },
     },
