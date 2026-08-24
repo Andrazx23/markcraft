@@ -9,7 +9,7 @@
 
 **MarkCraft** is a powerful, free, and open-source Markdown editor with real-time preview, syntax highlighting, and multi-format export.
 
-**[Live Demo](https://andrazx23.github.io/markcraft)** &nbsp;|&nbsp; **[Report Bug](https://github.com/Andrazx23/markcraft/issues)** &nbsp;|&nbsp; **[Request Feature](https://github.com/Andrazx23/markcraft/issues)**
+**[Live Demo](https://andrazx23.github.io/markcraft/)** &nbsp;|&nbsp; **[Report Bug](https://github.com/Andrazx23/markcraft/issues)** &nbsp;|&nbsp; **[Request Feature](https://github.com/Andrazx23/markcraft/issues)**
 
 </div>
 
