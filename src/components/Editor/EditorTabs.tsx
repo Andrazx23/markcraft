@@ -44,7 +44,7 @@ export const EditorTabs: React.FC<EditorTabsProps> = ({
   const theme = useSettingsStore((s) => s.theme)
   const isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   const scrollRef = useRef<HTMLDivElement>(null)
-  const activeRef = useRef<HTMLButtonElement>(null)
+  const activeRef = useRef<HTMLDivElement>(null)
 
   const scrollToActive = useCallback(() => {
     if (activeRef.current && scrollRef.current) {
@@ -92,20 +92,24 @@ export const EditorTabs: React.FC<EditorTabsProps> = ({
           const isUnsaved = !doc.isSaved
 
           return (
-            <button
+            <div
               key={doc.id}
-              ref={isActive ? activeRef : undefined}
+              ref={isActive ? activeRef as React.RefObject<HTMLDivElement> : undefined}
+              role="tab"
+              tabIndex={0}
+              aria-selected={isActive}
               className={`group flex items-center gap-1.5 px-3 py-2 text-sm whitespace-nowrap border-r transition-colors duration-150 focus:outline-none focus-visible:ring-1 focus-visible:ring-inset ${
                 isActive
                   ? isDark
                     ? 'bg-gray-800/80 text-gray-100 border-gray-700/60'
                     : 'bg-white/90 text-gray-900 border-gray-200/80'
                   : isDark
-                    ? 'text-gray-400 hover:text-gray-200 hover:bg-gray-800/40 border-transparent'
-                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50 border-transparent'
+                    ? 'text-gray-400 hover:text-gray-200 hover:bg-gray-800/40 border-transparent cursor-pointer'
+                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50 border-transparent cursor-pointer'
               }`}
               onClick={() => onSelect(doc.id)}
-              onMouseDown={(e) => handleMiddleClick(e, doc.id)}
+              onMouseDown={(e) => handleMiddleClick(e as unknown as React.MouseEvent, doc.id)}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onSelect(doc.id) }}
               title={doc.title || 'Untitled'}
             >
               <span className={isDark ? 'text-gray-400' : 'text-gray-400'}>
@@ -140,7 +144,7 @@ export const EditorTabs: React.FC<EditorTabsProps> = ({
               >
                 <CloseIcon />
               </button>
-            </button>
+            </div>
           )
         })}
       </div>

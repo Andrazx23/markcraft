@@ -1,14 +1,15 @@
-import { useEffect, useCallback, useRef } from 'react'
+import { useEffect, useCallback } from 'react'
 import { useEditorStore } from '../stores/editorStore'
 import { useDocumentStore } from '../stores/documentStore'
 import { useSettingsStore } from '../stores/settingsStore'
 
-export function useKeyboardShortcuts(
-  insertMarkdown: (before: string, after?: string) => void
-) {
-  const { openFind, openReplace, closeFind, findOpen } = useEditorStore()
-  const { createDocument } = useDocumentStore()
-  const { setViewMode, viewMode, toggleFocusMode } = useSettingsStore()
+export function useKeyboardShortcuts(_insertMarkdown: (before: string, after?: string) => void) {
+  const openFind = useEditorStore((s) => s.openFind)
+  const openReplace = useEditorStore((s) => s.openReplace)
+  const createDocument = useDocumentStore((s) => s.createDocument)
+  const setViewMode = useSettingsStore((s) => s.setViewMode)
+  const viewMode = useSettingsStore((s) => s.viewMode)
+  const toggleFocusMode = useSettingsStore((s) => s.toggleFocusMode)
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -16,59 +17,22 @@ export function useKeyboardShortcuts(
       if (!mod) return
 
       switch (e.key.toLowerCase()) {
-        case 'b':
-          e.preventDefault()
-          insertMarkdown('**', '**')
-          break
-        case 'i':
-          e.preventDefault()
-          insertMarkdown('*', '*')
-          break
-        case 'k':
-          e.preventDefault()
-          if (e.shiftKey) {
-            insertMarkdown('```\n', '\n```')
-          } else {
-            insertMarkdown('[', '](url)')
-          }
-          break
         case 'h':
-          e.preventDefault()
-          if (e.shiftKey) {
-            openReplace()
-          } else {
-            openFind()
-          }
-          break
-        case 's':
-          e.preventDefault()
+          if (e.shiftKey) openReplace()
+          else openFind()
           break
         case '\\':
-          e.preventDefault()
           setViewMode(viewMode === 'split' ? 'editor' : 'split')
           break
         case 'p':
-          if (e.shiftKey) {
-            e.preventDefault()
-            createDocument()
-          }
+          if (e.shiftKey) createDocument()
           break
-        default:
+        case 'f':
+          if (e.shiftKey) toggleFocusMode()
           break
-      }
-
-      if (e.key >= '1' && e.key <= '6' && !e.shiftKey && mod) {
-        e.preventDefault()
-        const level = parseInt(e.key)
-        insertMarkdown('#'.repeat(level) + ' ', '')
-      }
-
-      if (e.shiftKey && e.key === 'F') {
-        e.preventDefault()
-        toggleFocusMode()
       }
     },
-    [insertMarkdown, openFind, openReplace, setViewMode, viewMode, toggleFocusMode, createDocument]
+    [openFind, openReplace, setViewMode, viewMode, toggleFocusMode, createDocument]
   )
 
   useEffect(() => {
